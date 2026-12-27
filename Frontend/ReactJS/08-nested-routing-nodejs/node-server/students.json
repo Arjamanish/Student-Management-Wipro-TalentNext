@@ -1,0 +1,23 @@
+[
+  {
+    "studentId": 101,
+    "studentName": "Aarav Kulkarni",
+    "department": "Computer Science",
+    "email": "aarav.kulkarni@studenthub.edu",
+    "marks": 88.5
+  },
+  {
+    "studentId": 102,
+    "studentName": "Meera Nair",
+    "department": "Information Technology",
+    "email": "meera.nair@studenthub.edu",
+    "marks": 92.0
+  },
+  {
+    "studentId": 103,
+    "studentName": "Rohan Deshmukh",
+    "department": "Electronics",
+    "email": "rohan.deshmukh@studenthub.edu",
+    "marks": 76.0
+  }
+]

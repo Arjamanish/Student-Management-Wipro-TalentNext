@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "StudentHub — Wipro TalentNext Backend API Collection",
+    "_postman_id": "a1b2c3d4-5678-90ab-cdef-112233445566",
+    "description": "End-to-end Postman collection for StudentHub REST Fundamentals, JPA, Validation, OpenAPI, Microservices Gateway, Resilience4J, and Kafka endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "gatewayUrl", "value": "http://localhost:8080" },
+    { "key": "resilienceUrl", "value": "http://localhost:8084" },
+    { "key": "kafkaUrl", "value": "http://localhost:8085" }
+  ],
+  "item": [
+    {
+      "name": "Modules 1-6: Core Student CRUD",
+      "item": [
+        {
+          "name": "Get All Students",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students" }
+        },
+        {
+          "name": "Get Student By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students/101" }
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Ananya Verma\",\n  \"department\": \"Computer Science\",\n  \"email\": \"ananya.verma@studenthub.edu\",\n  \"marks\": 91.5\n}"
+            },
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Ananya Verma\",\n  \"department\": \"AI & Data Science\",\n  \"email\": \"ananya.verma@studenthub.edu\",\n  \"marks\": 94.0\n}"
+            },
+            "url": "{{baseUrl}}/students/101"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/students/101" }
+        }
+      ]
+    },
+    {
+      "name": "Modules 8-10: Microservices via API Gateway",
+      "item": [
+        {
+          "name": "Gateway - List Students",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/students" }
+        },
+        {
+          "name": "Gateway - List Courses",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/courses" }
+        },
+        {
+          "name": "Gateway - Enriched Marks (Feign)",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/marks/student/1/details" }
+        }
+      ]
+    },
+    {
+      "name": "Module 11: Resilience4J Circuit Breaker",
+      "item": [
+        {
+          "name": "Trigger Simulated Course Failure",
+          "request": { "method": "GET", "url": "{{resilienceUrl}}/api/resilience/courses/1?simulateFailure=true" }
+        },
+        {
+          "name": "Check Circuit Breaker State",
+          "request": { "method": "GET", "url": "{{resilienceUrl}}/api/resilience/circuit-state" }
+        }
+      ]
+    },
+    {
+      "name": "Module 12: Kafka Event-Driven",
+      "item": [
+        {
+          "name": "Register Student (Publish to student-events)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Kabir Joshi\",\n  \"department\": \"Computer Science\",\n  \"email\": \"kabir.joshi@studenthub.edu\",\n  \"marks\": 89.0\n}"
+            },
+            "url": "{{kafkaUrl}}/api/kafka/students/register"
+          }
+        },
+        {
+          "name": "List Marks Consumed From Kafka",
+          "request": { "method": "GET", "url": "{{kafkaUrl}}/api/kafka/marks" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts",
+    "01-typescript-fundamentals/**/*.ts",
+    "02-angular-setup/**/*.ts",
+    "03-components-data-binding/**/*.ts",
+    "04-directives-pipes/**/*.ts",
+    "05-component-communication/**/*.ts",
+    "06-lifecycle/**/*.ts",
+    "07-services-di/**/*.ts",
+    "08-routing-api-integration/**/*.ts",
+    "09-angular-forms/**/*.ts",
+    "10-angular-material/**/*.ts"
+  ],
+  "exclude": ["src/**/*.spec.ts", "**/*.spec.ts"]
+}
