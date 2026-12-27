@@ -1,0 +1,19 @@
+# Production deployment template for StudentHub Spring Cloud API Gateway
+# Do NOT expose Eureka (8761), Student (8081), Course (8082), Marks (8083), or Auth (8085) directly to the public internet.
+# Terminate TLS at your reverse proxy / ingress controller and forward traffic to the Gateway.
+
+spring.application.name=api-gateway
+server.port=${GATEWAY_PORT:8080}
+
+# Internal service discovery and auth verification endpoints (private network only)
+eureka.client.service-url.defaultZone=${EUREKA_URL:http://eureka.internal:8761/eureka/}
+app.auth.service-url=${AUTH_SERVICE_URL:http://advisor-auth.internal:8085}
+
+# Explicit trusted HTTPS frontend origins (never use '*' with allowCredentials=true)
+app.auth.allowed-origins=${ALLOWED_ORIGINS:https://studenthub.example.edu}
+spring.cloud.gateway.globalcors.cors-configurations.[/**].allowedOrigins=${ALLOWED_ORIGINS:https://studenthub.example.edu}
+spring.cloud.gateway.globalcors.cors-configurations.[/**].allowCredentials=true
+
+# Enforce advisor session + CSRF on all mutations AND require advisor auth for individual student/transcript GET reads
+app.auth.enforce-mutations=${GATEWAY_ENFORCE_MUTATIONS:true}
+app.auth.protect-private-reads=${GATEWAY_PROTECT_PRIVATE_READS:true}

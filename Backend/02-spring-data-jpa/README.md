@@ -6,7 +6,7 @@ Replace in-memory storage with persistent relational storage using Spring Data J
 ## 2. Concepts Covered
 - JPA entity mapping (`@Entity`, `@Table`, `@Id`, `@GeneratedValue`, `@Column`)
 - `JpaRepository<Student, Long>` (`save`, `findAll`, `findById`, `deleteById`)
-- Derived query methods: `findByDepartment`, `findByStudentName`, `findByMarksGreaterThan`
+- Derived query methods: `findByDepartment`, `findByStudentNameContainingIgnoreCase`, `findByMarksGreaterThan`
 - Environment-variable database configuration (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) without hardcoded secrets
 
 ## 3. Files Implemented
@@ -25,8 +25,8 @@ Replace in-memory storage with persistent relational storage using Spring Data J
 ## 4. Database Setup & How to Run
 1. Run the SQL scripts in MySQL:
    ```powershell
-   mysql -u root -p < D:\WTN-FullStack-Practice\Backend\database\01-create-studentdb.sql
-   mysql -u root -p < D:\WTN-FullStack-Practice\Backend\database\02-seed-studenthub.sql
+   cmd /c 'mysql -u root -p < "D:\WTN-FullStack-Practice\Backend\database\01-create-studentdb.sql"'
+   cmd /c 'mysql -u root -p < "D:\WTN-FullStack-Practice\Backend\database\02-seed-studenthub.sql"'
    ```
 2. Export database credentials via environment variables:
    ```powershell
@@ -46,19 +46,22 @@ Replace in-memory storage with persistent relational storage using Spring Data J
 - `PUT /students/{id}` — updates an existing student (`200 OK`)
 - `DELETE /students/{id}` — deletes a student (`204 No Content`)
 - `GET /students/department/{department}` — derived query `findByDepartment`
-- `GET /students/search?name=...` — derived query `findByStudentName`
+- `GET /students/search?name=...` — derived query `findByStudentNameContainingIgnoreCase` (partial, case-insensitive)
 - `GET /students/top?minMarks=...` — derived query `findByMarksGreaterThan`
 
 ## 6. How to Test & Verify in MySQL
 Run the automated repository + integration test suite (H2 in MySQL compatibility mode):
 ```powershell
-mvn test
+mvn clean test
 ```
 Verify records directly in MySQL:
 ```powershell
-mysql -u root -p < D:\WTN-FullStack-Practice\Backend\database\03-verify-studentdb.sql
+cmd /c 'mysql -u root -p < "D:\WTN-FullStack-Practice\Backend\database\03-verify-studentdb.sql"'
 ```
 
-## 7. Verified Test Results
-- `mvn test` (H2 in MySQL compatibility mode): **5 tests run, 0 failures, 0 errors, 0 skipped** (`StudentControllerIntegrationTest`, `StudentRepositoryTest`, `StudentServiceTest`) — `BUILD SUCCESS`.
-- Live MySQL 8.0.41 execution requires setting local `DB_USERNAME` / `DB_PASSWORD` and running the SQL setup scripts above.
+## 7. Verified Test Results (Status: PARTIALLY VERIFIED)
+- **Automated QA (`mvn clean test`, H2 `test` profile in MySQL compatibility mode)**: **7 tests run, 0 failures, 0 errors, 0 skipped** — `BUILD SUCCESS`
+  - `StudentRepositoryTest`: 1 passed (CRUD, `findByDepartment`, `findByStudentNameContainingIgnoreCase` for `Aarav`, `aarav`, and nonexistent name, `findByMarksGreaterThan`)
+  - `StudentServiceTest`: 5 passed (Mockito unit tests)
+  - `StudentControllerIntegrationTest`: 1 passed (MockMvc end-to-end CRUD, derived queries, partial case-insensitive search, `400` validation on blank name, `404` after delete)
+- **Live MySQL Verification**: **Pending** — local MySQL 8.0.41 service is running, but live database startup and endpoint testing require setting `DB_USERNAME` / `DB_PASSWORD` environment variables (and running `Backend/database/01-create-studentdb.sql` & `02-seed-studenthub.sql`).

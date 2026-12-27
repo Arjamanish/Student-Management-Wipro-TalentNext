@@ -13,8 +13,8 @@ export function withLogger(WrappedComponent, componentLabel) {
     return (
       <div className="card" style={{ marginBottom: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-          <span className="badge">HOC: withLogger({componentLabel})</span>
-          <small style={{ color: '#4a5d75' }}>Items: {props.items?.length ?? 0}</small>
+          <span className="badge">{componentLabel}</span>
+          <small style={{ color: 'var(--ink-muted)' }}>Items: {props.items?.length ?? 0}</small>
         </div>
         <WrappedComponent {...props} />
       </div>
@@ -70,9 +70,9 @@ export function HocAndRenderPropsDemo() {
   return (
     <section>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>Module 6: Higher-Order Components (HOC) &amp; Render Props</h2>
-        <p style={{ marginBottom: 0 }}>
-          Demonstrates `withLogger` wrapping both `StudentList` and `CourseList`, alongside a `DataFilterProvider` render-props component.
+        <h2 style={{ marginTop: 0 }}>Cohort Roster &amp; Merit Filter</h2>
+        <p style={{ marginBottom: 0, color: 'var(--ink-muted)' }}>
+          Review student rosters, course summaries, and merit-threshold cohorts.
         </p>
       </div>
 
@@ -82,7 +82,7 @@ export function HocAndRenderPropsDemo() {
       </div>
 
       <article className="card">
-        <h3 style={{ marginTop: 0 }}>Render Props Example (`DataFilterProvider`)</h3>
+        <h3 style={{ marginTop: 0 }}>Merit Threshold Filter</h3>
         <DataFilterProvider
           data={SAMPLE_STUDENTS}
           render={({ minMarks, setMinMarks, filtered }) => (

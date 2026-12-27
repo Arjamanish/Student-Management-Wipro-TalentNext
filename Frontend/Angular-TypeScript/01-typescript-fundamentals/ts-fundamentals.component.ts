@@ -6,7 +6,7 @@ import { runTypeScriptFundamentalsDemo } from './student-fundamentals';
   standalone: true,
   template: `
     <section class="page-card">
-      <h2>Module 1: TypeScript Fundamentals</h2>
+      <h2>Academic Cohort Directory</h2>
       <p>
         <strong>{{ report.campusName }}</strong> ({{ report.academicYear }}) — Active: {{ report.isLabActive }} |
         Cohort Average: <strong>{{ report.averageMarks }}%</strong>

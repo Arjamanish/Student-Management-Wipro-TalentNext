@@ -2,10 +2,9 @@ import React from 'react';
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <p style={{ margin: 0 }}>
-        StudentHub — Wipro TalentNext Hands-on Lab Implementation | ReactJS + Vite
-      </p>
+    <footer className="portal-footer">
+      <span>StudentHub Academic Administration Portal</span>
+      <span>Student Records, Course Catalog &amp; Assessment Management</span>
     </footer>
   );
 }

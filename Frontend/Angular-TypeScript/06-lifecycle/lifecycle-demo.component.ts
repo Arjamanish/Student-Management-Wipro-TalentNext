@@ -91,28 +91,24 @@ export class LifecycleProbeComponent
   imports: [LifecycleProbeComponent],
   template: `
     <section class="page-card">
-      <h2>Module 6: Angular Component Lifecycle</h2>
-      <p>
-        Implements all 8 lifecycle hooks (<code>ngOnChanges</code>, <code>ngOnInit</code>, <code>ngDoCheck</code>,
-        <code>ngAfterContentInit</code>, <code>ngAfterContentChecked</code>, <code>ngAfterViewInit</code>,
-        <code>ngAfterViewChecked</code>, <code>ngOnDestroy</code>) with <code>console.log()</code>.
-      </p>
+      <h2>Cohort Batch Monitor</h2>
+      <p>Inspect loaded cohort entries and switch active batch sessions.</p>
       <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
         <button type="button" class="btn-primary" (click)="cycleCohort()">
-          Update &#64;Input (ngOnChanges)
+          Switch Cohort Batch
         </button>
         <button type="button" class="btn-secondary" (click)="mounted = !mounted">
-          {{ mounted ? 'Destroy Probe (ngOnDestroy)' : 'Mount Probe (ngOnInit)' }}
+          {{ mounted ? 'Pause Monitor' : 'Resume Monitor' }}
         </button>
       </div>
 
       @if (mounted) {
         <app-lifecycle-probe #probe [cohortLabel]="cohort">
-          <p style="color:#4b5e77;">Projected ng-content initialized during ngAfterContentInit.</p>
+          <p style="color:#4b5e77;">Cohort monitor active for current academic term.</p>
         </app-lifecycle-probe>
 
         <div class="page-card" style="margin-top:1rem;margin-bottom:0;">
-          <h4 style="margin-top:0;">Recorded Lifecycle Execution Order</h4>
+          <h4 style="margin-top:0;">Activity Log</h4>
           <ol>
             @for (entry of probe.hookLog; track $index) {
               <li>{{ entry }}</li>
@@ -125,9 +121,9 @@ export class LifecycleProbeComponent
 })
 export class LifecycleDemoComponent {
   mounted = true;
-  cohort = 'Wipro TalentNext Batch A';
+  cohort = 'StudentHub Cohort A';
 
   cycleCohort(): void {
-    this.cohort = this.cohort.endsWith('A') ? 'Wipro TalentNext Batch B' : 'Wipro TalentNext Batch A';
+    this.cohort = this.cohort.endsWith('A') ? 'StudentHub Cohort B' : 'StudentHub Cohort A';
   }
 }

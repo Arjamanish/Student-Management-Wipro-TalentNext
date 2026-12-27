@@ -9,6 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,13 +26,15 @@ public class Department {
     @Column(name = "department_id")
     private Long departmentId;
 
+    @NotBlank(message = "Department code cannot be blank")
     @Column(name = "department_code", nullable = false, unique = true, length = 20)
     private String departmentCode;
 
+    @NotBlank(message = "Department name cannot be blank")
     @Column(name = "department_name", nullable = false, unique = true, length = 100)
     private String departmentName;
 
-    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "department", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JsonIgnore
     private List<Student> students = new ArrayList<>();
 

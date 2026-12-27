@@ -28,21 +28,21 @@ import { StudentDialogComponent } from './student-dialog.component';
   template: `
     <section class="page-card" style="padding:0;overflow:hidden;">
       <mat-toolbar color="primary" style="display:flex;justify-content:space-between;">
-        <span>Module 10: StudentHub Material Dashboard</span>
+        <span>Academic Records Directory</span>
         <button mat-raised-button type="button" (click)="openDialog()">+ Add Student</button>
       </mat-toolbar>
 
       <mat-sidenav-container style="min-height:420px;background:#f8fafc;">
         <mat-sidenav mode="side" opened style="width:210px;padding:1rem;background:#ffffff;border-right:1px solid #d4deea;">
-          <h3 style="margin-top:0;">Dashboard Views</h3>
+          <h3 style="margin-top:0;">Records Summary</h3>
           <p style="font-size:0.88rem;color:#4b5e77;">
             Total Students: <strong>{{ dataSource.data.length }}</strong>
           </p>
           <button mat-stroked-button type="button" style="width:100%;margin-bottom:0.5rem;" (click)="loadStudents()">
-            Reload API Data
+            Refresh Records
           </button>
           <button mat-flat-button color="primary" type="button" style="width:100%;" (click)="openDialog()">
-            New Student Dialog
+            New Student Record
           </button>
         </mat-sidenav>
 
@@ -128,7 +128,7 @@ export class MaterialDashboardComponent implements OnInit, AfterViewInit {
         this.dataSource.data = rows;
       },
       error: () => {
-        this.errorMessage = 'Backend API unreachable. Start student-service (8081) or api-gateway (8080) for live CRUD.';
+        this.errorMessage = 'Unable to load academic records right now. Please try again.';
       }
     });
   }

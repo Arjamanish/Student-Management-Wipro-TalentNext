@@ -37,5 +37,6 @@ mvn spring-boot:run
 mvn test
 ```
 
-## 7. Verified Test Results
-- `mvn test` (H2 in MySQL compatibility mode): **4 tests run, 0 failures, 0 errors, 0 skipped** (`StudentValidationIntegrationTest`) — `BUILD SUCCESS`.
+## 7. Verified Test Results (Status: PARTIALLY VERIFIED)
+- `mvn -o clean test` (H2 `test` profile in MySQL compatibility mode): **5 tests run, 0 failures, 0 errors, 0 skipped** (`StudentValidationIntegrationTest`) — `BUILD SUCCESS`.
+- Live MySQL 8.0.41 execution remains **pending** local `DB_USERNAME` / `DB_PASSWORD` credentials.

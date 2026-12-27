@@ -8,11 +8,8 @@ import { CardStudent } from './student-card.component';
   imports: [ChildComponent],
   template: `
     <section class="page-card">
-      <h2>Module 5: Component Communication (&#64;Input, &#64;Output, EventEmitter)</h2>
-      <p>
-        Parent passes student list via <code>&#64;Input</code> to <code>ChildComponent</code> &amp; reusable
-        <code>StudentCardComponent</code>, and receives selections via <code>&#64;Output() EventEmitter</code>.
-      </p>
+      <h2>Advisee Selection Roster</h2>
+      <p>Select a student card to inspect their active profile details.</p>
       @if (selectedStudent) {
         <div class="status-ok">
           Parent received selection: <strong>{{ selectedStudent.studentName }}</strong> ({{ selectedStudent.department }}, {{ selectedStudent.marks }}%)

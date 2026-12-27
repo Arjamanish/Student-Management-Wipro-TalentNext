@@ -1,18 +1,20 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StudentRecord, StudentService } from '../07-services-di/student.service';
+import { formatAngularApiError } from '../src/app/advisor-auth.service';
 
 @Component({
   selector: 'app-angular-forms',
   standalone: true,
   imports: [FormsModule, ReactiveFormsModule],
   template: `
-    <section class="page-card">
-      <h2>Module 9: Angular Forms (Template-Driven &amp; Reactive)</h2>
-      <p>
-        Both forms enforce <code>required</code>, <code>minlength</code>, <code>email</code>, <code>pattern</code>,
-        <code>min</code>, and <code>max</code> validators and submit to the Spring Boot REST API.
-      </p>
+    <section aria-labelledby="ng-forms-heading">
+      <div class="page-header">
+        <div>
+          <h2 id="ng-forms-heading" class="page-title">Register Student</h2>
+          <p class="page-subtitle">Enroll new students with validated academic profile details.</p>
+        </div>
+      </div>
 
       @if (statusMessage) {
         <div class="status-ok" role="status">{{ statusMessage }}</div>
@@ -22,9 +24,9 @@ import { StudentRecord, StudentService } from '../07-services-di/student.service
       }
 
       <div class="grid-cards">
-        <!-- Reactive Form -->
+        <!-- Standard Student Registration Form -->
         <article class="page-card" style="margin-bottom:0;">
-          <h3 style="margin-top:0;">Reactive Student Form</h3>
+          <h3 style="margin-top:0;">Standard Enrollment Form</h3>
           <form [formGroup]="reactiveForm" (ngSubmit)="submitReactive()" novalidate>
             <div class="form-field">
               <label for="rf-name">Student Name *</label>
@@ -58,13 +60,13 @@ import { StudentRecord, StudentService } from '../07-services-di/student.service
               }
             </div>
 
-            <button type="submit" class="btn-primary">Submit Reactive Form</button>
+            <button type="submit" class="btn-primary">Register Student</button>
           </form>
         </article>
 
-        <!-- Template-Driven Form -->
+        <!-- Quick Intake Form -->
         <article class="page-card" style="margin-bottom:0;">
-          <h3 style="margin-top:0;">Template-Driven Student Form</h3>
+          <h3 style="margin-top:0;">Quick Intake Form</h3>
           <form #tdForm="ngForm" (ngSubmit)="submitTemplateDriven(tdForm)" novalidate>
             <div class="form-field">
               <label for="td-name">Student Name *</label>
@@ -132,7 +134,7 @@ import { StudentRecord, StudentService } from '../07-services-di/student.service
               }
             </div>
 
-            <button type="submit" class="btn-primary">Submit Template-Driven Form</button>
+            <button type="submit" class="btn-primary">Save Quick Intake</button>
           </form>
         </article>
       </div>
@@ -170,11 +172,11 @@ export class AngularFormsComponent {
     const payload = this.reactiveForm.getRawValue();
     this.studentService.addStudent(payload).subscribe({
       next: (saved) => {
-        this.statusMessage = `Reactive Form saved student #${saved.studentId}: ${saved.studentName}`;
+        this.statusMessage = `Registered student #${saved.studentId}: ${saved.studentName}`;
         this.reactiveForm.reset({ studentName: '', department: 'Computer Science', email: '', marks: 85 });
       },
-      error: () => {
-        this.errorMessage = 'Reactive Form submission failed: check that the Spring Boot backend is running.';
+      error: (err) => {
+        this.errorMessage = formatAngularApiError(err, 'Unable to register student right now. Please verify details and retry.');
       }
     });
   }
@@ -188,11 +190,11 @@ export class AngularFormsComponent {
     }
     this.studentService.addStudent({ ...this.templateModel }).subscribe({
       next: (saved) => {
-        this.statusMessage = `Template-Driven Form saved student #${saved.studentId}: ${saved.studentName}`;
+        this.statusMessage = `Registered student #${saved.studentId}: ${saved.studentName}`;
         form.resetForm({ studentName: '', department: 'Information Technology', email: '', marks: 80 });
       },
-      error: () => {
-        this.errorMessage = 'Template-Driven submission failed: check that the Spring Boot backend is running.';
+      error: (err) => {
+        this.errorMessage = formatAngularApiError(err, 'Unable to submit intake right now. Please verify details and retry.');
       }
     });
   }

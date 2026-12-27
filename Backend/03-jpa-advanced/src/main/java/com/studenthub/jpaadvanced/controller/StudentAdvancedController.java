@@ -5,12 +5,15 @@ import com.studenthub.jpaadvanced.entity.Course;
 import com.studenthub.jpaadvanced.entity.Department;
 import com.studenthub.jpaadvanced.entity.Student;
 import com.studenthub.jpaadvanced.service.StudentAdvancedService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -40,6 +43,11 @@ public class StudentAdvancedController {
         return ResponseEntity.ok(service.getStudentsPagedAndFiltered(page, size, sortBy, direction, department));
     }
 
+    @GetMapping("/students/{id}")
+    public ResponseEntity<Student> getStudentById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getStudentById(id));
+    }
+
     @GetMapping("/students/sorted-by-name")
     public ResponseEntity<List<Student>> getStudentsSortedByName() {
         return ResponseEntity.ok(service.getStudentsSortedByName());
@@ -66,8 +74,20 @@ public class StudentAdvancedController {
     }
 
     @PostMapping("/students")
-    public ResponseEntity<Student> createStudent(@RequestBody CreateStudentRequest request) {
+    public ResponseEntity<Student> createStudent(@Valid @RequestBody CreateStudentRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.createStudent(request));
+    }
+
+    @PutMapping("/students/{id}")
+    public ResponseEntity<Student> updateStudent(@PathVariable Long id,
+                                                 @Valid @RequestBody CreateStudentRequest request) {
+        return ResponseEntity.ok(service.updateStudent(id, request));
+    }
+
+    @DeleteMapping("/students/{id}")
+    public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
+        service.deleteStudent(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/students/{studentId}/courses/{courseId}")
@@ -79,7 +99,7 @@ public class StudentAdvancedController {
     }
 
     @PostMapping("/departments")
-    public ResponseEntity<Department> createDepartment(@RequestBody Department department) {
+    public ResponseEntity<Department> createDepartment(@Valid @RequestBody Department department) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.createDepartment(department));
     }
 
@@ -88,8 +108,13 @@ public class StudentAdvancedController {
         return ResponseEntity.ok(service.getAllDepartments());
     }
 
+    @GetMapping("/departments/{id}/students")
+    public ResponseEntity<List<Student>> getStudentsByDepartment(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getStudentsByDepartmentId(id));
+    }
+
     @PostMapping("/courses")
-    public ResponseEntity<Course> createCourse(@RequestBody Course course) {
+    public ResponseEntity<Course> createCourse(@Valid @RequestBody Course course) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.createCourse(course));
     }
 

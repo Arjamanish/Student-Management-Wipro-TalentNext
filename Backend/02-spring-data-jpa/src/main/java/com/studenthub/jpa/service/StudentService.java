@@ -61,7 +61,7 @@ public class StudentService {
 
     @Transactional(readOnly = true)
     public List<Student> getStudentsByName(String studentName) {
-        return studentRepository.findByStudentName(studentName);
+        return studentRepository.findByStudentNameContainingIgnoreCase(studentName);
     }
 
     @Transactional(readOnly = true)

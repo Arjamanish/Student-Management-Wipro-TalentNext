@@ -25,4 +25,4 @@ npm start
 
 ## Verified Results
 - `npm test` (`ng test --watch=false`): **6 tests passed (6)** (`src/app/app.spec.ts` covering TypeScript fundamentals, data binding, directives/pipes, `@Input`/`@Output`, all 8 lifecycle hooks, `StudentService` + `HttpTestingController`, Reactive/Template forms, and Angular Material dashboard).
-- `npm run build` (`ng build`): **Production bundle generated cleanly** in `dist/studenthub-angular`.
+- `npm run build` (`ng build`): **Production bundle generated cleanly** in `dist/studenthub-angular` (emits a non-fatal initial bundle size warning: `829.07 kB` vs `500.00 kB` warning budget due to eagerly importing Angular Material modules; well under the `1 MB` error limit and safe to keep as-is or lazy-load via `loadComponent` later).

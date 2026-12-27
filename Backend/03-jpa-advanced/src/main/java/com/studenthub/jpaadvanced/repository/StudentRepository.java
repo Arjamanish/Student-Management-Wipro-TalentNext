@@ -15,6 +15,8 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     Page<Student> findByDepartment_DepartmentNameIgnoreCase(String departmentName, Pageable pageable);
 
+    List<Student> findByDepartment_DepartmentId(Long departmentId);
+
     @Query("SELECT s FROM Student s WHERE s.marks >= :minMarks ORDER BY s.marks DESC")
     List<Student> findTopPerformers(@Param("minMarks") Double minMarks);
 

@@ -8,22 +8,41 @@ import { StudentRecord, StudentService } from '../07-services-di/student.service
   imports: [RouterLink],
   template: `
     <section class="page-card">
-      <h2 style="margin-top:0;">Module 8: Dynamic Route Detail (/students/:id)</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h2 style="margin:0;">Student Academic Profile</h2>
+        <a routerLink="/students" class="btn-secondary" style="text-decoration:none;">Back to Students</a>
+      </div>
 
       @if (loading) {
-        <p role="status">Loading student record...</p>
+        <p role="status">Loading student profile...</p>
       } @else if (errorMessage) {
         <div class="status-err" role="alert">{{ errorMessage }}</div>
       } @else if (student) {
-        <ul>
-          <li><strong>Student ID:</strong> {{ student.studentId }}</li>
-          <li><strong>Name:</strong> {{ student.studentName }}</li>
-          <li><strong>Department:</strong> {{ student.department }}</li>
-          <li><strong>Email:</strong> {{ student.email }}</li>
-          <li><strong>Marks:</strong> {{ student.marks }} / 100</li>
-        </ul>
+        <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:0;">
+          <div>
+            <dt style="font-size:0.78rem;color:var(--subtle);font-weight:600;">Student ID</dt>
+            <dd style="margin:0;font-weight:700;">#{{ student.studentId }}</dd>
+          </div>
+          <div>
+            <dt style="font-size:0.78rem;color:var(--subtle);font-weight:600;">Full Name</dt>
+            <dd style="margin:0;font-weight:700;">{{ student.studentName }}</dd>
+          </div>
+          <div>
+            <dt style="font-size:0.78rem;color:var(--subtle);font-weight:600;">Department</dt>
+            <dd style="margin:0;font-weight:600;">{{ student.department }}</dd>
+          </div>
+          <div>
+            <dt style="font-size:0.78rem;color:var(--subtle);font-weight:600;">Email</dt>
+            <dd style="margin:0;">{{ student.email }}</dd>
+          </div>
+          <div>
+            <dt style="font-size:0.78rem;color:var(--subtle);font-weight:600;">Overall Marks</dt>
+            <dd style="margin:0;">
+              <span [class]="student.marks >= 40 ? 'badge-pass' : 'badge-fail'">{{ student.marks }} / 100</span>
+            </dd>
+          </div>
+        </dl>
       }
-      <a routerLink="/students" class="btn-secondary" style="text-decoration:none;">Back to Students</a>
     </section>
   `
 })
@@ -38,7 +57,7 @@ export class StudentDetailPageComponent implements OnInit {
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!id) {
-      this.errorMessage = 'Invalid student ID.';
+      this.errorMessage = 'Invalid student identifier.';
       return;
     }
     this.loading = true;
@@ -48,7 +67,7 @@ export class StudentDetailPageComponent implements OnInit {
         this.loading = false;
       },
       error: () => {
-        this.errorMessage = `Student #${id} could not be retrieved from the backend.`;
+        this.errorMessage = `Student record #${id} could not be loaded.`;
         this.loading = false;
       }
     });

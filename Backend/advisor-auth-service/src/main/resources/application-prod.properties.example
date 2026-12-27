@@ -1,0 +1,22 @@
+# Production deployment template for StudentHub Advisor Auth Service
+# Copy outside source control or pass values via environment variables / secret manager.
+# Do NOT commit real database passwords, secrets, or personal emails.
+
+spring.application.name=advisor-auth-service
+server.port=${AUTH_PORT:8085}
+# Bind only to loopback or private VPC/service-mesh interface in production:
+server.address=${BIND_ADDRESS:127.0.0.1}
+
+# Persistent relational database (MySQL 8 example; swap driver/dialect for PostgreSQL if preferred)
+spring.datasource.url=${DB_URL:jdbc:mysql://db-internal.example.internal:3306/studenthub_auth?useSSL=true&requireSSL=true&serverTimezone=UTC}
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+
+# HTTPS-only cookie flag and explicit trusted frontend origins (never use wildcard '*')
+app.auth.cookie-secure=${COOKIE_SECURE:true}
+app.auth.allowed-origins=${ALLOWED_ORIGINS:https://studenthub.example.edu}
+
+# Optional one-time initial bootstrap password (omit after initial admin account is provisioned)
+# ADVISOR_SEED_PASSWORD=

@@ -63,5 +63,5 @@ mvn test
 - Unit/Integration `mvn test` passed for all 5 services (`eureka-server`, `student-service`, `course-service`, `marks-service`, `api-gateway`).
 - Live multi-process integration check verified:
   - Eureka Server (`8761`) registered `API-GATEWAY`, `STUDENT-SERVICE (8081)`, `COURSE-SERVICE (8082)`, `MARKS-SERVICE (8083)` all `UP`.
-  - API Gateway discovery routing verified for `/api/students`, `/api/courses`, and `/api/marks/student/1/details`.
+  - API Gateway discovery routing verified for `/api/students`, `/api/courses`, `/api/marks/student/1/details`, CORS preflight (`OPTIONS` -> `200`, `Access-Control-Allow-Origin: *`), search (`?q=Aarav`), full CRUD (`POST`/`PUT`/`DELETE`), and duplicate email handling (`409 Conflict`).
   - OpenFeign + Spring Cloud LoadBalancer verified live (`marks-service` aggregated `student-service` + `course-service`).

@@ -9,9 +9,9 @@ export function StudentList({ students = SAMPLE_STUDENTS }) {
   return (
     <section>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>Module 2: Components &amp; JSX Composition</h2>
-        <p style={{ marginBottom: 0 }}>
-          Demonstrating Header, Footer, StudentList, StudentCard, and StudentDetails displaying five realistic StudentHub records.
+        <h2 style={{ marginTop: 0 }}>Cohort Cards Directory</h2>
+        <p style={{ marginBottom: 0, color: 'var(--ink-muted)' }}>
+          Select any student card to inspect their complete academic profile.
         </p>
       </div>
 

@@ -1,7 +1,47 @@
-<div style="min-height:100vh;display:flex;flex-direction:column;">
-  <app-header />
-  <main style="flex:1;max-width:1200px;width:100%;margin:1.25rem auto;padding:0 1.25rem;">
-    <router-outlet />
-  </main>
-  <app-footer />
+<div class="ng-portal-shell">
+  <div class="ng-backdrop" [class.is-open]="sidebarOpen" aria-hidden="true" (click)="closeSidebar()"></div>
+
+  <aside class="ng-sidebar" [class.is-open]="sidebarOpen" aria-label="Workspace">
+    <div class="ng-sidebar-brand">
+      <div style="display:flex;align-items:center;gap:0.7rem;">
+        <img src="assets/studenthub-crest.svg" alt="" width="32" height="32" aria-hidden="true" />
+        <div>
+          <p class="ng-brand-title">StudentHub</p>
+          <p class="ng-brand-sub">Academic Portal</p>
+        </div>
+      </div>
+      @if (sidebarOpen) {
+        <button
+          type="button"
+          class="ng-mobile-btn"
+          aria-label="Close navigation menu"
+          (click)="closeSidebar()"
+          style="background:#1e293b;color:#f8fafc;border-color:#334155;"
+        >
+          ✕
+        </button>
+      }
+    </div>
+
+    <nav class="ng-sidebar-nav" aria-label="Primary">
+      <div class="ng-sidebar-label">Academics</div>
+      <a routerLink="/home" routerLinkActive="active-nav" class="ng-nav-link" (click)="closeSidebar()">Dashboard</a>
+      <a routerLink="/students" routerLinkActive="active-nav" class="ng-nav-link" (click)="closeSidebar()">Students</a>
+      <a routerLink="/add-student" routerLinkActive="active-nav" class="ng-nav-link" (click)="closeSidebar()">Register Student</a>
+      <a routerLink="/courses" routerLinkActive="active-nav" class="ng-nav-link" (click)="closeSidebar()">Courses</a>
+      <div class="ng-sidebar-label" style="margin-top:0.65rem;">Administration</div>
+      <a routerLink="/material-dashboard" routerLinkActive="active-nav" class="ng-nav-link" (click)="closeSidebar()">Academic Records</a>
+      <a routerLink="/advisor-account" routerLinkActive="active-nav" class="ng-nav-link" (click)="closeSidebar()">Advisor Account</a>
+    </nav>
+
+    <div class="ng-sidebar-footer">Academic Year 2026–27</div>
+  </aside>
+
+  <div class="ng-workspace">
+    <app-header [menuOpen]="sidebarOpen" (toggleMenu)="toggleSidebar()" />
+    <main class="ng-main">
+      <router-outlet />
+    </main>
+    <app-footer />
+  </div>
 </div>

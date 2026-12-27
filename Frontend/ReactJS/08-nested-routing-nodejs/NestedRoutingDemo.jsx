@@ -6,9 +6,9 @@ export function NestedStudentsLayout() {
   return (
     <section>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>Module 8: Nested &amp; Dynamic Routing + Node.js HTTP Server</h2>
-        <p style={{ marginBottom: '0.75rem' }}>
-          Select any student below to render a nested dynamic route (`/nested-students/:studentId`).
+        <h2 style={{ marginTop: 0 }}>Student Profile Explorer</h2>
+        <p style={{ marginBottom: '0.75rem', color: 'var(--ink-muted)' }}>
+          Select a student profile to inspect enrolled records and performance standing.
         </p>
         <nav className="btn-row" aria-label="Nested student directory">
           {SAMPLE_STUDENTS.map((s) => (
@@ -32,8 +32,8 @@ export function NestedStudentOverview() {
   return (
     <article className="card">
       <h3 style={{ marginTop: 0 }}>Select a Student</h3>
-      <p style={{ marginBottom: 0 }}>
-        Choose a student button above to navigate dynamically to `/nested-students/:studentId`.
+      <p style={{ marginBottom: 0, color: 'var(--ink-muted)' }}>
+        Choose any student profile above to view detailed academic information.
       </p>
     </article>
   );
@@ -57,7 +57,7 @@ export function DynamicStudentDetail() {
 
   return (
     <article className="card">
-      <h3 style={{ marginTop: 0 }}>Dynamic Route Profile — ID {student.studentId}</h3>
+      <h3 style={{ marginTop: 0 }}>Student Profile — ID {student.studentId}</h3>
       <ul>
         <li><strong>Name:</strong> {student.studentName}</li>
         <li><strong>Roll Number:</strong> {student.rollNumber}</li>
@@ -69,7 +69,7 @@ export function DynamicStudentDetail() {
         <button type="button" className="btn btn-secondary" onClick={() => navigate('/nested-students')}>
           Clear Selection
         </button>
-        <Link className="btn" to="/api-students">Open Live REST API Integration (M9)</Link>
+        <Link className="btn" to="/api-students">Open Live Students Directory</Link>
       </div>
     </article>
   );

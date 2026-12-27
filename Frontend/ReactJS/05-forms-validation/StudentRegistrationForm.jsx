@@ -81,15 +81,15 @@ export function StudentRegistrationForm() {
   return (
     <section>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>Module 5: Composable Components &amp; Forms</h2>
-        <p style={{ marginBottom: 0 }}>
-          Controlled Student Registration Form with blur/submit validation plus an uncontrolled `useRef` field.
+        <h2 style={{ marginTop: 0 }}>Student Intake Registration</h2>
+        <p style={{ marginBottom: 0, color: 'var(--ink-muted)' }}>
+          Validate student intake fields and capture optional guardian notes before submission.
         </p>
       </div>
 
       <div className="grid-cards">
         <article className="card" style={{ marginBottom: 0 }}>
-          <h3 id="reg-form-title" style={{ marginTop: 0 }}>Student Registration (Controlled)</h3>
+          <h3 id="reg-form-title" style={{ marginTop: 0 }}>Enrollment Form</h3>
           <form onSubmit={handleControlledSubmit} aria-labelledby="reg-form-title" noValidate>
             <div className="form-group">
               <label htmlFor="reg-studentName">Student Name *</label>
@@ -197,7 +197,7 @@ export function StudentRegistrationForm() {
             </fieldset>
 
             <div className="form-group">
-              <label htmlFor="uncontrolled-guardian-note">Guardian / Remarks (Uncontrolled `useRef`)</label>
+              <label htmlFor="uncontrolled-guardian-note">Guardian / Hostel Remarks</label>
               <input
                 id="uncontrolled-guardian-note"
                 ref={guardianNoteRef}
@@ -209,7 +209,7 @@ export function StudentRegistrationForm() {
             <div className="btn-row">
               <button type="submit" className="btn">Register Student</button>
               <button type="button" className="btn btn-secondary" onClick={handleReadUncontrolled}>
-                Read Uncontrolled Ref
+                Preview Remarks
               </button>
             </div>
           </form>

@@ -17,12 +17,8 @@ interface DirectiveStudent {
   imports: [CommonModule, FormsModule, UpperCasePipe, LowerCasePipe, DatePipe, CurrencyPipe, DecimalPipe],
   template: `
     <section class="page-card">
-      <h2>Module 4: Directives &amp; Pipes</h2>
-      <p>
-        Demonstrates modern control flow (<code>&#64;if</code>, <code>&#64;for</code>, <code>&#64;switch</code>),
-        classic directives (<code>*ngIf</code>, <code>*ngFor</code>, <code>*ngSwitch</code>, <code>ngClass</code>, <code>ngStyle</code>),
-        and built-in Pipes (<code>UpperCasePipe</code>, <code>LowerCasePipe</code>, <code>DatePipe</code>, <code>CurrencyPipe</code>, <code>DecimalPipe</code>).
-      </p>
+      <h2>Department Tuition &amp; Marks Roster</h2>
+      <p>Filter students by academic department and review tuition fee and standing summaries.</p>
 
       <div class="form-field" style="max-width:320px;">
         <label for="dept-filter">Filter by Department</label>

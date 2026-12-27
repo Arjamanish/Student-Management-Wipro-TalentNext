@@ -1,6 +1,6 @@
 package com.studenthub.jpaadvanced.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -8,6 +8,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -24,17 +27,21 @@ public class Course {
     @Column(name = "course_id")
     private Long courseId;
 
+    @NotBlank(message = "Course code cannot be blank")
     @Column(name = "course_code", nullable = false, unique = true, length = 20)
     private String courseCode;
 
+    @NotBlank(message = "Course title cannot be blank")
     @Column(name = "course_title", nullable = false, length = 120)
     private String courseTitle;
 
+    @NotNull(message = "Credits are required")
+    @Min(value = 1, message = "Credits must be at least 1")
     @Column(nullable = false)
     private Integer credits;
 
     @ManyToMany(mappedBy = "courses")
-    @JsonIgnoreProperties("courses")
+    @JsonIgnore
     private Set<Student> enrolledStudents = new HashSet<>();
 
     public Course() {

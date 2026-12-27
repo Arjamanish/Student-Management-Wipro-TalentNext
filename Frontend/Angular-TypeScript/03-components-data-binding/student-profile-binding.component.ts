@@ -7,12 +7,12 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
   template: `
     <section class="page-card">
-      <h2>Module 3: Components &amp; Data Binding</h2>
-      <p>Demonstrating Interpolation, Property Binding, Event Binding, and Two-Way Binding (<code>[(ngModel)]</code>).</p>
+      <h2>Student Profile Editor</h2>
+      <p>Update a student profile preview and inspect real-time grade standing.</p>
 
       <div class="grid-cards">
         <article class="page-card" style="margin-bottom:0;">
-          <h3>Edit Student Profile (Two-Way Binding)</h3>
+          <h3>Edit Student Profile</h3>
           <div class="form-field">
             <label for="bind-name">Student Name</label>
             <input id="bind-name" type="text" [(ngModel)]="studentName" />
@@ -26,13 +26,13 @@ import { FormsModule } from '@angular/forms';
             <input id="bind-marks" type="number" min="0" max="100" [(ngModel)]="marks" />
           </div>
           <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-            <button type="button" class="btn-primary" (click)="boostMarks()">Boost +5 Marks (Event Binding)</button>
+            <button type="button" class="btn-primary" (click)="boostMarks()">Add +5 Bonus Marks</button>
             <button type="button" class="btn-secondary" [disabled]="marks <= 0" (click)="resetProfile()">Reset</button>
           </div>
         </article>
 
         <article class="page-card" style="margin-bottom:0;">
-          <h3>Live Student Profile (Interpolation &amp; Property Binding)</h3>
+          <h3>Live Student Profile</h3>
           <p><strong>Name:</strong> {{ studentName }}</p>
           <p><strong>Department:</strong> {{ department }}</p>
           <p><strong>Email:</strong> {{ email }}</p>

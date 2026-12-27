@@ -29,9 +29,9 @@ export function PropsAndStateDemo() {
   return (
     <section>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>Module 3: Props &amp; State (`useState`)</h2>
-        <p style={{ marginBottom: 0 }}>
-          Includes an attendance counter, a Total/Average/Pass-Fail marks calculator, and a live student search using props.
+        <h2 style={{ marginTop: 0 }}>Attendance &amp; Marks Calculator</h2>
+        <p style={{ marginBottom: 0, color: 'var(--ink-muted)' }}>
+          Track session attendance, calculate subject totals and averages, and filter cohort profiles.
         </p>
       </div>
 
@@ -94,7 +94,7 @@ export function PropsAndStateDemo() {
 
       <section className="card">
         <h3 style={{ marginTop: 0 }}>Student Search Application</h3>
-        <search>
+        <div role="search">
           <div className="form-group">
             <label htmlFor="student-search">Search by name, department, or email</label>
             <input
@@ -105,7 +105,7 @@ export function PropsAndStateDemo() {
               placeholder="Type e.g. Computer Science or Meera..."
             />
           </div>
-        </search>
+        </div>
         <div className="grid-cards">
           {filteredStudents.map((student) => (
             <StudentCard key={student.studentId} student={student} />

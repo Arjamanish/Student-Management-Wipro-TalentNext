@@ -5,6 +5,7 @@ import com.studenthub.jpaadvanced.entity.Address;
 import com.studenthub.jpaadvanced.entity.Course;
 import com.studenthub.jpaadvanced.entity.Department;
 import com.studenthub.jpaadvanced.entity.Student;
+import com.studenthub.jpaadvanced.exception.ResourceNotFoundException;
 import com.studenthub.jpaadvanced.repository.CourseRepository;
 import com.studenthub.jpaadvanced.repository.DepartmentRepository;
 import com.studenthub.jpaadvanced.repository.StudentRepository;
@@ -39,6 +40,7 @@ public class StudentAdvancedService {
     }
 
     public Department createDepartment(Department department) {
+        department.setDepartmentId(null);
         return departmentRepository.save(department);
     }
 
@@ -47,7 +49,16 @@ public class StudentAdvancedService {
         return departmentRepository.findAll(Sort.by("departmentName"));
     }
 
+    @Transactional(readOnly = true)
+    public List<Student> getStudentsByDepartmentId(Long departmentId) {
+        if (!departmentRepository.existsById(departmentId)) {
+            throw new ResourceNotFoundException("Department not found with id: " + departmentId);
+        }
+        return studentRepository.findByDepartment_DepartmentId(departmentId);
+    }
+
     public Course createCourse(Course course) {
+        course.setCourseId(null);
         return courseRepository.save(course);
     }
 
@@ -56,18 +67,56 @@ public class StudentAdvancedService {
         return courseRepository.findAll(Sort.by("courseCode"));
     }
 
+    @Transactional(readOnly = true)
+    public Student getStudentById(Long studentId) {
+        return studentRepository.findById(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + studentId));
+    }
+
     public Student createStudent(CreateStudentRequest request) {
         Department department = departmentRepository.findById(request.getDepartmentId())
-                .orElseThrow(() -> new IllegalArgumentException("Department not found: " + request.getDepartmentId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Department not found with id: " + request.getDepartmentId()));
 
         Address address = new Address(request.getStreet(), request.getCity(), request.getState(), request.getPostalCode());
         Student student = new Student(request.getStudentName(), request.getEmail(), request.getMarks(), address, department);
 
         if (request.getCourseIds() != null && !request.getCourseIds().isEmpty()) {
-            Set<Course> courses = new HashSet<>(courseRepository.findAllById(request.getCourseIds()));
-            student.setCourses(courses);
+            student.replaceCourses(resolveCourses(request.getCourseIds()));
         }
         return studentRepository.save(student);
+    }
+
+    public Student updateStudent(Long studentId, CreateStudentRequest request) {
+        Student existing = getStudentById(studentId);
+        Department department = departmentRepository.findById(request.getDepartmentId())
+                .orElseThrow(() -> new ResourceNotFoundException("Department not found with id: " + request.getDepartmentId()));
+
+        existing.setStudentName(request.getStudentName());
+        existing.setEmail(request.getEmail());
+        existing.setMarks(request.getMarks());
+        existing.setDepartment(department);
+
+        Address address = existing.getAddress();
+        if (address == null) {
+            address = new Address(request.getStreet(), request.getCity(), request.getState(), request.getPostalCode());
+            existing.setAddress(address);
+        } else {
+            address.setStreet(request.getStreet());
+            address.setCity(request.getCity());
+            address.setState(request.getState());
+            address.setPostalCode(request.getPostalCode());
+        }
+
+        if (request.getCourseIds() != null) {
+            existing.replaceCourses(resolveCourses(request.getCourseIds()));
+        }
+        return studentRepository.save(existing);
+    }
+
+    public void deleteStudent(Long studentId) {
+        Student existing = getStudentById(studentId);
+        existing.clearCourses();
+        studentRepository.delete(existing);
     }
 
     public Optional<Student> enrollStudentInCourse(Long studentId, Long courseId) {
@@ -77,15 +126,21 @@ public class StudentAdvancedService {
             return Optional.empty();
         }
         Student student = studentOpt.get();
-        student.getCourses().add(courseOpt.get());
+        student.addCourse(courseOpt.get());
         return Optional.of(studentRepository.save(student));
     }
 
     @Transactional(readOnly = true)
     public Page<Student> getStudentsPagedAndFiltered(int page, int size, String sortBy, String direction, String department) {
-        Sort.Direction sortDirection = "desc".equalsIgnoreCase(direction) ? Sort.Direction.DESC : Sort.Direction.ASC;
-        String safeSortField = "marks".equalsIgnoreCase(sortBy) ? "marks" : "studentName";
-        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, safeSortField));
+        if (page < 0) {
+            throw new IllegalArgumentException("Page index must not be negative");
+        }
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("Page size must be between 1 and 100");
+        }
+        Sort.Direction sortDirection = resolveSortDirection(direction);
+        String sortField = resolveSortField(sortBy);
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, sortField));
 
         if (department != null && !department.isBlank()) {
             return studentRepository.findByDepartment_DepartmentNameIgnoreCase(department, pageable);
@@ -105,6 +160,9 @@ public class StudentAdvancedService {
 
     @Transactional(readOnly = true)
     public List<Student> getTopPerformers(Double minMarks) {
+        if (minMarks != null && (minMarks < 0 || minMarks > 100)) {
+            throw new IllegalArgumentException("minMarks must be between 0 and 100");
+        }
         return studentRepository.findTopPerformers(minMarks);
     }
 
@@ -122,5 +180,36 @@ public class StudentAdvancedService {
             summary.put("averageMarks", row[2]);
             return summary;
         }).toList();
+    }
+
+    private Set<Course> resolveCourses(List<Long> courseIds) {
+        if (courseIds.isEmpty()) {
+            return new HashSet<>();
+        }
+        List<Course> foundCourses = courseRepository.findAllById(courseIds);
+        if (foundCourses.size() != new HashSet<>(courseIds).size()) {
+            throw new ResourceNotFoundException("One or more course IDs were not found");
+        }
+        return new HashSet<>(foundCourses);
+    }
+
+    private Sort.Direction resolveSortDirection(String direction) {
+        if ("asc".equalsIgnoreCase(direction)) {
+            return Sort.Direction.ASC;
+        }
+        if ("desc".equalsIgnoreCase(direction)) {
+            return Sort.Direction.DESC;
+        }
+        throw new IllegalArgumentException("Invalid sort direction: '" + direction + "'. Allowed values are: asc, desc");
+    }
+
+    private String resolveSortField(String sortBy) {
+        if ("studentName".equalsIgnoreCase(sortBy)) {
+            return "studentName";
+        }
+        if ("marks".equalsIgnoreCase(sortBy)) {
+            return "marks";
+        }
+        throw new IllegalArgumentException("Unsupported sortBy field: '" + sortBy + "'. Allowed values are: studentName, marks");
     }
 }

@@ -25,12 +25,21 @@ class StudentRepositoryTest {
         studentRepository.save(new Student(null, "Rohan Deshmukh", "Computer Science", "rohan@studenthub.edu", 74.0));
 
         assertThat(studentRepository.findAll()).hasSize(3);
+
         List<Student> csStudents = studentRepository.findByDepartment("Computer Science");
         assertThat(csStudents).hasSize(2);
 
-        List<Student> named = studentRepository.findByStudentName("Meera Nair");
-        assertThat(named).hasSize(1);
-        assertThat(named.get(0).getEmail()).isEqualTo("meera@studenthub.edu");
+        List<Student> partialUpper = studentRepository.findByStudentNameContainingIgnoreCase("Aarav");
+        assertThat(partialUpper).hasSize(1);
+        assertThat(partialUpper.get(0).getStudentName()).isEqualTo("Aarav Kulkarni");
+
+        List<Student> partialLower = studentRepository.findByStudentNameContainingIgnoreCase("aarav");
+        assertThat(partialLower).hasSize(1);
+        assertThat(partialLower.get(0).getStudentName()).isEqualTo("Aarav Kulkarni");
+        assertThat(partialLower.get(0).getEmail()).isEqualTo("aarav@studenthub.edu");
+
+        List<Student> nonExistent = studentRepository.findByStudentNameContainingIgnoreCase("NonExistentStudent");
+        assertThat(nonExistent).isEmpty();
 
         List<Student> highScorers = studentRepository.findByMarksGreaterThan(80.0);
         assertThat(highScorers).extracting(Student::getStudentName)

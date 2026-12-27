@@ -4,10 +4,10 @@ Spring Boot and Spring Cloud implementations for the Wipro TalentNext Backend sy
 
 ## Modules
 
-1. [01-spring-rest-fundamentals](file:///D:/WTN-FullStack-Practice/Backend/01-spring-rest-fundamentals/README.md) — In-memory REST API (`GET`, `POST`, `PUT`, `DELETE`) — **Verified**
-2. [02-spring-data-jpa](file:///D:/WTN-FullStack-Practice/Backend/02-spring-data-jpa/README.md) — MySQL integration and Spring Data JPA repositories — **Verified (Test Suite)**
-3. [03-jpa-advanced](file:///D:/WTN-FullStack-Practice/Backend/03-jpa-advanced/README.md) — Pagination, sorting, JPA relationships, JPQL — **Verified (Test Suite)**
-4. [04-exception-handling-validation](file:///D:/WTN-FullStack-Practice/Backend/04-exception-handling-validation/README.md) — `@ControllerAdvice` and Bean Validation — **Verified (Test Suite)**
+1. [01-spring-rest-fundamentals](file:///D:/WTN-FullStack-Practice/Backend/01-spring-rest-fundamentals/README.md) — In-memory REST API (`GET`, `POST`, `PUT`, `DELETE`) — **Verified (4/4 + Live)**
+2. [02-spring-data-jpa](file:///D:/WTN-FullStack-Practice/Backend/02-spring-data-jpa/README.md) — MySQL integration and Spring Data JPA repositories — **Partially Verified (7/7 H2; Live MySQL Pending)**
+3. [03-jpa-advanced](file:///D:/WTN-FullStack-Practice/Backend/03-jpa-advanced/README.md) — Pagination, sorting, JPA relationships, JPQL — **Partially Verified (15/15 H2; Live MySQL Pending)**
+4. [04-exception-handling-validation](file:///D:/WTN-FullStack-Practice/Backend/04-exception-handling-validation/README.md) — `@ControllerAdvice` and Bean Validation — **Partially Verified (5/5 H2; Live MySQL Pending)**
 5. [05-testing-mocking](file:///D:/WTN-FullStack-Practice/Backend/05-testing-mocking/README.md) — JUnit 5, Mockito, and MockMvc tests — **Verified**
 6. [06-openapi-swagger](file:///D:/WTN-FullStack-Practice/Backend/06-openapi-swagger/README.md) — Springdoc OpenAPI and Swagger UI — **Verified**
 7. [07-monolithic-architecture](file:///D:/WTN-FullStack-Practice/Backend/07-monolithic-architecture/README.md) — Multi-module Student Management monolith — **Verified**

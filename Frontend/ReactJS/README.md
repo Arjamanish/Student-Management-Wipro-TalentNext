@@ -23,6 +23,6 @@ npm run dev
 ```
 
 ## Verified Results
-- `npm test`: **8 tests passed (8)** (`src/App.test.jsx` covering Modules 1–9)
+- `npm test`: **4 tests passed (4)** (`src/App.test.jsx` covering advisor auth guard & login/logout, live Dashboard analytics & interactive standing filter, Student Directory CRUD & Student Profile route, Courses, Departments, Enrollments, Academic Performance, Reports, Account Settings, plus preserved syllabus Modules 1–9)
 - `npm run build`: **Vite production build succeeded** (`dist/assets/index-*.js`)
 - `npm run node-server`: Verified live `GET /api/students`, `GET /api/students/stream`, and `GET /api/students/101`

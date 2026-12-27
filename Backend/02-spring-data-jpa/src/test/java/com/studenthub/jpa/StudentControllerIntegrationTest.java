@@ -62,9 +62,26 @@ class StudentControllerIntegrationTest {
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].studentName", is("Meera Nair")));
 
-        mockMvc.perform(get("/students/search").param("name", "Aarav Kulkarni"))
+        mockMvc.perform(get("/students/search").param("name", "Aarav"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].studentName", is("Aarav Kulkarni")))
                 .andExpect(jsonPath("$[0].email", is("aarav.kulkarni@studenthub.edu")));
+
+        mockMvc.perform(get("/students/search").param("name", "aarav"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].studentName", is("Aarav Kulkarni")));
+
+        mockMvc.perform(get("/students/search").param("name", "NonExistent"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+
+        Student invalidStudent = new Student(null, "   ", "Computer Science", "blank@studenthub.edu", 75.0);
+        mockMvc.perform(post("/students")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(invalidStudent)))
+                .andExpect(status().isBadRequest());
 
         mockMvc.perform(get("/students/top").param("minMarks", "90"))
                 .andExpect(status().isOk())

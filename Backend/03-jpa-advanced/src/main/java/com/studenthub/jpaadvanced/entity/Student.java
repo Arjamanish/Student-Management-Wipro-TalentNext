@@ -67,7 +67,7 @@ public class Student {
         this.studentName = studentName;
         this.email = email;
         this.marks = marks;
-        this.address = address;
+        setAddress(address);
         this.department = department;
     }
 
@@ -127,6 +127,49 @@ public class Student {
     }
 
     public void setCourses(Set<Course> courses) {
-        this.courses = courses;
+        replaceCourses(courses);
+    }
+
+    /**
+     * Adds a course and keeps the inverse Course.enrolledStudents collection synchronized in memory.
+     */
+    public void addCourse(Course course) {
+        if (course == null) {
+            return;
+        }
+        this.courses.add(course);
+        course.getEnrolledStudents().add(this);
+    }
+
+    /**
+     * Removes a course and keeps the inverse Course.enrolledStudents collection synchronized in memory.
+     */
+    public void removeCourse(Course course) {
+        if (course == null) {
+            return;
+        }
+        this.courses.remove(course);
+        course.getEnrolledStudents().remove(this);
+    }
+
+    /**
+     * Clears all course associations from both sides without cascading deletes to Course records.
+     */
+    public void clearCourses() {
+        for (Course course : new HashSet<>(this.courses)) {
+            removeCourse(course);
+        }
+    }
+
+    /**
+     * Replaces current course associations while maintaining bidirectional consistency.
+     */
+    public void replaceCourses(Set<Course> updatedCourses) {
+        clearCourses();
+        if (updatedCourses != null) {
+            for (Course course : updatedCourses) {
+                addCourse(course);
+            }
+        }
     }
 }

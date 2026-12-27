@@ -1,34 +1,94 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AdvisorAuthService, formatAdvisorRoleLabel } from '../src/app/advisor-auth.service';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   template: `
-    <header style="background:#102542;color:#f8fafc;padding:0.9rem 1.25rem;border-bottom:3px solid #2563eb;">
-      <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+    <header class="ng-topbar">
+      <div style="display:flex;align-items:center;gap:0.85rem;">
+        <button
+          type="button"
+          class="ng-mobile-btn"
+          aria-label="Open navigation menu"
+          [attr.aria-expanded]="menuOpen"
+          (click)="toggleMenu.emit()"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
         <div>
-          <h1 style="margin:0;font-size:1.2rem;">StudentHub — Angular &amp; TypeScript Lab</h1>
-          <small style="color:#cbd5e1;">Wipro TalentNext Full-Stack Assignment</small>
+          <h1 style="margin:0;font-size:1.05rem;font-weight:700;">StudentHub Academic Portal</h1>
+          <p style="margin:0;font-size:0.8rem;color:var(--muted);">
+            Student Records, Course Catalog &amp; Assessment Management
+          </p>
         </div>
-        <nav aria-label="Primary navigation" style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-          <a routerLink="/home" routerLinkActive="active-nav" class="nav-pill">Home</a>
-          <a routerLink="/ts-fundamentals" routerLinkActive="active-nav" class="nav-pill">M1: TS</a>
-          <a routerLink="/data-binding" routerLinkActive="active-nav" class="nav-pill">M3: Binding</a>
-          <a routerLink="/directives-pipes" routerLinkActive="active-nav" class="nav-pill">M4: Pipes</a>
-          <a routerLink="/communication" routerLinkActive="active-nav" class="nav-pill">M5: &#64;Input/&#64;Output</a>
-          <a routerLink="/lifecycle" routerLinkActive="active-nav" class="nav-pill">M6: Lifecycle</a>
-          <a routerLink="/students" routerLinkActive="active-nav" class="nav-pill">M7–M8: Students</a>
-          <a routerLink="/add-student" routerLinkActive="active-nav" class="nav-pill">M9: Forms</a>
-          <a routerLink="/material-dashboard" routerLinkActive="active-nav" class="nav-pill">M10: Material</a>
-        </nav>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        @if (auth.advisor(); as user) {
+          <a
+            routerLink="/advisor-account"
+            style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.32rem 0.72rem;border:1px solid var(--border);border-radius:999px;background:var(--surface-subtle);font-size:0.82rem;font-weight:600;color:var(--ink);text-decoration:none;"
+          >
+            <span
+              style="width:22px;height:22px;border-radius:999px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;"
+              aria-hidden="true"
+            >
+              {{ initials(user.fullName) }}
+            </span>
+            <span>{{ user.fullName }}</span>
+            <span style="color:var(--muted);font-weight:500;">· {{ roleLabel(user.role) }}</span>
+          </a>
+          <button
+            type="button"
+            class="btn-secondary"
+            style="min-height:34px;padding:0.25rem 0.7rem;font-size:0.82rem;"
+            (click)="signOut()"
+          >
+            Sign Out
+          </button>
+        } @else {
+          <a
+            routerLink="/login"
+            class="btn-primary"
+            style="min-height:34px;padding:0.32rem 0.85rem;font-size:0.84rem;text-decoration:none;"
+          >
+            Advisors Login
+          </a>
+        }
       </div>
     </header>
-  `,
-  styles: [`
-    .nav-pill { color:#e2e8f0; text-decoration:none; padding:0.35rem 0.65rem; border-radius:6px; font-size:0.86rem; font-weight:500; }
-    .nav-pill:hover, .active-nav { background:#2563eb; color:#ffffff; }
-  `]
+  `
 })
-export class HeaderComponent {}
+export class HeaderComponent {
+  readonly auth = inject(AdvisorAuthService);
+  private readonly router = inject(Router);
+
+  @Input() menuOpen = false;
+  @Output() toggleMenu = new EventEmitter<void>();
+
+  initials(name: string): string {
+    return name
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('');
+  }
+
+  roleLabel(role: string): string {
+    return formatAdvisorRoleLabel(role);
+  }
+
+  signOut(): void {
+    this.auth.logout().subscribe(() => {
+      this.router.navigateByUrl('/home');
+    });
+  }
+}

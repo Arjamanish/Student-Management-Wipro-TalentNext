@@ -1,20 +1,45 @@
 package com.studenthub.jpaadvanced.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.List;
 
 /**
- * Request payload for creating a Student with Address, Department, and optional Course IDs.
+ * Validated request payload for creating or updating a Student with Address, Department, and optional Course IDs.
  */
 public class CreateStudentRequest {
 
+    @NotBlank(message = "Student name cannot be blank")
     private String studentName;
+
+    @NotBlank(message = "Email cannot be blank")
+    @Email(message = "Email must be valid")
     private String email;
+
+    @NotNull(message = "Marks are required")
+    @Min(value = 0, message = "Marks must be at least 0")
+    @Max(value = 100, message = "Marks must not exceed 100")
     private Double marks;
+
+    @NotNull(message = "Department ID is required")
     private Long departmentId;
+
+    @NotBlank(message = "Street cannot be blank")
     private String street;
+
+    @NotBlank(message = "City cannot be blank")
     private String city;
+
+    @NotBlank(message = "State cannot be blank")
     private String state;
+
+    @NotBlank(message = "Postal code cannot be blank")
     private String postalCode;
+
     private List<Long> courseIds;
 
     public String getStudentName() {

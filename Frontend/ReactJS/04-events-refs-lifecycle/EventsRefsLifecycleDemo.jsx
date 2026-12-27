@@ -30,10 +30,10 @@ export class LifecycleClassDemo extends Component {
   render() {
     return (
       <div className="card" style={{ marginBottom: 0 }}>
-        <h4 style={{ marginTop: 0 }}>Class Lifecycle Component</h4>
-        <p>Background ticks since mount: <strong>{this.state.ticks}</strong></p>
+        <h4 style={{ marginTop: 0 }}>Session Timer</h4>
+        <p>Active intervals: <strong>{this.state.ticks}</strong></p>
         <button type="button" className="btn btn-secondary" onClick={() => this.setState((s) => ({ ticks: s.ticks + 1 }))}>
-          Trigger Update (`componentDidUpdate`)
+          Refresh Interval
         </button>
       </div>
     );
@@ -91,18 +91,18 @@ export function EventsRefsLifecycleDemo() {
   return (
     <section>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>Module 4: Events, Refs (`useRef`) &amp; Lifecycle</h2>
-        <p style={{ marginBottom: 0 }}>
-          Demonstrates `onClick`, `onChange`, `onSubmit`, `useRef` DOM focus/measurement, class lifecycle methods, and `useEffect` equivalents.
+        <h2 style={{ marginTop: 0 }}>Advisor Evaluation Notes</h2>
+        <p style={{ marginBottom: 0, color: 'var(--ink-muted)' }}>
+          Record student advisor feedback and monitor active evaluation session events.
         </p>
       </div>
 
       <div className="grid-cards" style={{ marginBottom: '1.25rem' }}>
         <article className="card" ref={boxRef} style={{ marginBottom: 0 }}>
-          <h3 style={{ marginTop: 0 }}>Events &amp; `useRef` Demo</h3>
+          <h3 style={{ marginTop: 0 }}>Quick Advisor Note</h3>
           <form onSubmit={handleFormSubmit}>
             <div className="form-group">
-              <label htmlFor="ref-note-input">Advisor Note (via `onChange` &amp; `useRef`)</label>
+              <label htmlFor="ref-note-input">Advisor Note</label>
               <input
                 id="ref-note-input"
                 ref={quickInputRef}
@@ -113,9 +113,9 @@ export function EventsRefsLifecycleDemo() {
               />
             </div>
             <div className="btn-row">
-              <button type="submit" className="btn">Submit Note (`onSubmit`)</button>
+              <button type="submit" className="btn">Submit Note</button>
               <button type="button" className="btn btn-secondary" onClick={handleFocusAndMeasure}>
-                Focus &amp; Inspect DOM (`useRef`)
+                Focus Note Field
               </button>
             </div>
           </form>
@@ -129,13 +129,13 @@ export function EventsRefsLifecycleDemo() {
         </article>
 
         <article className="card" style={{ marginBottom: 0 }}>
-          <h3 style={{ marginTop: 0 }}>Functional `useEffect` &amp; Class Lifecycle</h3>
+          <h3 style={{ marginTop: 0 }}>Session Activity Controls</h3>
           <div className="btn-row" style={{ marginBottom: '0.75rem' }}>
             <button type="button" className="btn" onClick={() => setEffectCount((c) => c + 1)}>
-              Increment `useEffect` State ({effectCount})
+              Log Review Check ({effectCount})
             </button>
             <button type="button" className="btn btn-secondary" onClick={() => setShowClassDemo((s) => !s)}>
-              {showClassDemo ? 'Unmount Class Demo' : 'Mount Class Demo'}
+              {showClassDemo ? 'Pause Session Timer' : 'Resume Session Timer'}
             </button>
           </div>
           {showClassDemo && <LifecycleClassDemo onLog={appendLog} />}
@@ -143,7 +143,7 @@ export function EventsRefsLifecycleDemo() {
       </div>
 
       <section className="card">
-        <h3 style={{ marginTop: 0 }}>Lifecycle Event Log</h3>
+        <h3 style={{ marginTop: 0 }}>Activity Log</h3>
         <ul aria-live="polite">
           {lifecycleLogs.map((log, index) => (
             <li key={index}>{log}</li>
