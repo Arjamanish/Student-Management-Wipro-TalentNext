@@ -1,0 +1,6 @@
+jwt:
+  secret: test-ecommerce-jwt-secret-key-at-least-32-bytes-long
+
+eureka:
+  client:
+    enabled: false

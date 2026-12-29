@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "E-Commerce Platform Capstone API",
+    "_postman_id": "a7b4f1b0-7e43-4b92-b79d-ecommerce-capstone",
+    "description": "Complete Postman collection covering Auth, Users, Products, Categories, Cart, Wishlist, Orders, Payments, Inventory, Deliveries, Notifications, and Admin RBAC + negative/validation test cases through API Gateway.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "customerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "customerId", "value": "2" },
+    { "key": "orderId", "value": "1" },
+    { "key": "transactionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & Users",
+      "item": [
+        {
+          "name": "Register Customer (Positive)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice Carter\",\n  \"email\": \"alice.carter@example.com\",\n  \"password\": \"StrongPass123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Register Invalid Payload (Negative - 400 Validation)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer@goodgoods.local\",\n  \"password\": \"Customer@1234\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@goodgoods.local\",\n  \"password\": \"Admin@1234\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Customer Updated\",\n  \"phone\": \"+1-555-0199\",\n  \"address\": \"221B Market Street\"\n}" },
+            "url": "{{baseUrl}}/api/users/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Products, Categories, Wishlist & Reviews",
+      "item": [
+        {
+          "name": "List Products (Search & Filter)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?category=Electronics&sort=price_asc"
+          }
+        },
+        {
+          "name": "List Products Paginated",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/paged?page=0&size=4"
+          }
+        },
+        {
+          "name": "List Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" }
+        },
+        {
+          "name": "Create Product as Customer (Negative - 403 Forbidden)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Unauthorized Item\",\n  \"description\": \"Should fail\",\n  \"category\": \"Home\",\n  \"price\": 20.0,\n  \"stock\": 5\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Create Product as Admin (Positive)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Wireless Charging Pad\",\n  \"description\": \"15W Qi2 aluminum charging dock\",\n  \"category\": \"Electronics\",\n  \"price\": 44.99,\n  \"stock\": 25\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Add Product to Wishlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{customerId}}\",\n  \"productId\": 1,\n  \"productName\": \"Studio Wireless Headphones\",\n  \"price\": 149.99,\n  \"category\": \"Electronics\"\n}" },
+            "url": "{{baseUrl}}/api/wishlist"
+          }
+        },
+        {
+          "name": "Post Product Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{customerId}}\",\n  \"reviewerName\": \"Demo Customer\",\n  \"rating\": 5,\n  \"comment\": \"Crystal clear audio and comfortable cushions.\"\n}" },
+            "url": "{{baseUrl}}/api/products/1/reviews"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Cart (Authoritative Pricing + Resilience4j)",
+      "item": [
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{customerId}}\",\n  \"productId\": 1,\n  \"quantity\": 1\n}" },
+            "url": "{{baseUrl}}/api/cart"
+          }
+        },
+        {
+          "name": "Get Cart Summary with Promo Code (SAVE10)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": "{{baseUrl}}/api/cart/summary?userId={{customerId}}&promoCode=SAVE10"
+          }
+        },
+        {
+          "name": "Access Another Customer Cart (Negative - 403 IDOR)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": "{{baseUrl}}/api/cart?userId=999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Orders, Payments & Deliveries",
+      "item": [
+        {
+          "name": "Place Order (Idempotent + Inventory Reservation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{customerId}}\",\n  \"shippingAddress\": \"221B Market Street\",\n  \"promoCode\": \"SAVE10\",\n  \"idempotencyKey\": \"demo-order-001\",\n  \"items\": [\n    { \"productId\": 1, \"productName\": \"Studio Wireless Headphones\", \"quantity\": 1, \"price\": 149.99 }\n  ]\n}" },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Process Payment (Positive)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"orderId\": {{orderId}},\n  \"userId\": \"{{customerId}}\",\n  \"amount\": 134.99,\n  \"paymentMethod\": \"CARD\",\n  \"idempotencyKey\": \"demo-pay-001\",\n  \"simulateFailure\": false\n}" },
+            "url": "{{baseUrl}}/api/payments"
+          }
+        },
+        {
+          "name": "Verify Payment Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"transactionId\": \"{{transactionId}}\"\n}" },
+            "url": "{{baseUrl}}/api/payments/verify"
+          }
+        },
+        {
+          "name": "Create Delivery & Advance Stage",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"orderId\": {{orderId}},\n  \"userId\": \"{{customerId}}\",\n  \"shippingAddress\": \"221B Market Street\"\n}" },
+            "url": "{{baseUrl}}/api/deliveries"
+          }
+        },
+        {
+          "name": "Inspect Resilience4j Circuit Breaker State",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": "{{baseUrl}}/api/orders/circuit-breaker"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin Operations & Notifications",
+      "item": [
+        {
+          "name": "Sales Analytics (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/orders/analytics"
+          }
+        },
+        {
+          "name": "List All Customers (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "List All Payments (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/payments/all"
+          }
+        },
+        {
+          "name": "Refund Payment (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/payments/order/{{orderId}}/refund"
+          }
+        },
+        {
+          "name": "Inventory History (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/inventory/history"
+          }
+        },
+        {
+          "name": "Get Recent Kafka Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": "{{baseUrl}}/api/notifications/recent?userId={{customerId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

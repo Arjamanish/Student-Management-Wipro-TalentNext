@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS ecommerce_auth;
+CREATE DATABASE IF NOT EXISTS ecommerce_product;
+CREATE DATABASE IF NOT EXISTS ecommerce_cart;
+CREATE DATABASE IF NOT EXISTS ecommerce_order;
+CREATE DATABASE IF NOT EXISTS ecommerce_payment;
+CREATE DATABASE IF NOT EXISTS ecommerce_inventory;
+CREATE DATABASE IF NOT EXISTS ecommerce_delivery;
+CREATE DATABASE IF NOT EXISTS ecommerce_notification;
